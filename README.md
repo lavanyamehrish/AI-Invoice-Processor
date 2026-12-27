@@ -2,6 +2,8 @@
 
 A local-first invoice processing system for turning PDFs and images into reviewable financial records. The default pipeline is deterministic, runs offline after setup, and requires no API keys.
 
+website demo live link: https://lavanya-invoice-desk.streamlit.app/
+
 ## Quick start
 
 With Docker Compose, set `POSTGRES_PASSWORD` in a local `.env` file before the first start. Use a URL-safe password (hex works without escaping) and keep it unchanged while reusing the database volume.
