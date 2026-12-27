@@ -28,6 +28,19 @@ In a separate terminal with the virtual environment active, run `streamlit run d
 
 ![Invoice Desk overview with synthetic processing results](docs/screenshots/overview.png)
 
+## Public demo on Streamlit Community Cloud
+
+Deploy **`streamlit_demo.py`**, not `dashboard.py`. The public demo generates fixed synthetic invoices and does not accept uploads. Results are stored in a separate in-memory SQLite database for each browser session. It does not connect to FastAPI, PostgreSQL or Ollama, and needs no secrets. Use the Docker or native setup above for the full upload and review workflow.
+
+1. Push the repository to GitHub, then create an app in [Streamlit Community Cloud](https://share.streamlit.io/).
+2. Select the repository and branch, set **Main file path** to `streamlit_demo.py`, and select **Python 3.11** in Advanced settings. Community Cloud installs Python dependencies from `requirements.txt` and Tesseract with English data from `packages.txt`. See the [Community Cloud deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
+3. Deploy and process both the text PDF and the scanned PDF. The text PDF should show **Approved** and the scanned PDF **Needs review** with a total mismatch.
+
+To preview locally, install the project requirements and Tesseract as above, then run:
+
+```sh
+python -m streamlit run streamlit_demo.py --server.address=127.0.0.1
+```
 
 ## Try the review workflow
 
